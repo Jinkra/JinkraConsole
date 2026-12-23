@@ -18,7 +18,7 @@ Velocity 没有 RCON，外部程序没法给它发命令。装上它以后，把
 
 ## 安装
 
-编译出 jar，放进代理的 `plugins` 文件夹，重启。
+从 [Releases](https://github.com/Jinkra/JinkraConsole/releases) 下载 `JinkraConsole.jar`，放进代理的 `plugins` 文件夹，重启。
 
 旧名 SlattConsole。换的时候删掉旧 jar，**不要两个一起装**。收件文件夹从 `slatt-console` 改成了 `jinkra-console`，配合它的程序要一起更新。
 
