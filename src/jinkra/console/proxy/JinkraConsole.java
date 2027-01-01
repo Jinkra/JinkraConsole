@@ -1,4 +1,4 @@
-package cn.slatt.console.proxy;
+package jinkra.console.proxy;
 
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
@@ -19,6 +19,7 @@ import org.slf4j.Logger;
  * 面板把命令写成 plugins/jinkra-console/in/*.cmd，这里先删文件再以控制台身份执行，回复进代理日志。
  */
 public final class JinkraConsole {
+    private static final String KICK = "jmsl-kick";
     private final ProxyServer proxy;
     private final Logger log;
     private final Path in;
@@ -34,7 +35,7 @@ public final class JinkraConsole {
     public void onStart(ProxyInitializeEvent event) throws IOException {
         Files.createDirectories(in);
         for (Path p : commands()) Files.deleteIfExists(p); // 代理没运行时留下的命令不补执行
-        Files.writeString(in.resolveSibling("can-kick"), ""); // 告诉面板：这个版本认得下面的 slatt-kick
+        Files.writeString(in.resolveSibling("can-kick"), KICK); // 告诉面板用这个命令踢人
         proxy.getScheduler().buildTask(this, this::poll).repeat(200, TimeUnit.MILLISECONDS).schedule();
     }
 
@@ -44,7 +45,7 @@ public final class JinkraConsole {
                 String command = Files.readString(p).strip();
                 // 面板等不到执行会自己删掉文件；谁删成功谁说了算，不会超时后又执行
                 if (!Files.deleteIfExists(p) || command.isEmpty()) continue;
-                if (command.startsWith("slatt-kick ")) {
+                if (command.startsWith(KICK + " ")) {
                     kick(command.split(" ", 3));
                     continue;
                 }
